@@ -12,6 +12,7 @@ import diagnosticRoutes from './modules/diagnostics/diagnostics.routes';
 import prescriptionRoutes from './modules/prescriptions/prescriptions.routes';
 import paymentRoutes from './modules/payments/payments.routes';
 import adminRoutes from './modules/admin/admin.routes';
+import patientRoutes from './modules/patient-onboarding/patient-onboarding.routes';
 
 const app: Application = express();
 
@@ -40,6 +41,7 @@ app.use('/api/v1/diagnostics', diagnosticRoutes);
 app.use('/api/v1/prescriptions', prescriptionRoutes);
 app.use('/api/v1/payments', paymentRoutes);
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/patient', patientRoutes);
 
 // Error handling middleware
 app.use(errorHandler);

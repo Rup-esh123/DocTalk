@@ -22,6 +22,11 @@ export interface PatientProfile {
   dateOfBirth?: string;
   gender?: 'MALE' | 'FEMALE' | 'OTHER';
   bloodGroup?: string;
+  preferredLanguage?: string;
+  accessibilityRequirements?: string;
+  onboardingCompleted?: boolean;
+  currentOnboardingStep?: number;
+  profileCompletionPercentage?: number;
   address?: string;
   city: string;
   emergencyContactName?: string;
@@ -295,3 +300,6 @@ export interface FAQItem {
   category: 'GENERAL' | 'APPOINTMENTS' | 'CONSULTATIONS' | 'DIAGNOSTICS' | 'PAYMENTS';
   sortOrder: number;
 }
+
+export * from './onboarding';
+

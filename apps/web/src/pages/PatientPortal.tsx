@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { 
   Calendar, 
@@ -13,15 +14,74 @@ import {
   MapPin, 
   ShieldCheck, 
   Plus, 
-  ExternalLink 
+  ExternalLink,
+  HeartPulse,
+  Users,
+  Shield,
+  Trash2,
+  Sparkles
 } from 'lucide-react';
 
 export const PatientPortal: React.FC = () => {
+  const navigate = useNavigate();
   const { user, patientProfile, logout } = useAuth();
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'appointments' | 'prescriptions' | 'reports' | 'records'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'appointments' | 'prescriptions' | 'reports' | 'family'>('dashboard');
   const [videoCallOpen, setVideoCallOpen] = useState(false);
   const [prescriptionModal, setPrescriptionModal] = useState<any | null>(null);
   const [reportModal, setReportModal] = useState<any | null>(null);
+
+  // Family Members State
+  const [familyMembers, setFamilyMembers] = useState([
+    {
+      id: 'fam-1',
+      fullName: 'Aarav Roy',
+      relationship: 'Son (Child)',
+      age: '6 years',
+      bloodGroup: 'O+',
+      isMinor: true,
+      guardianConsent: true,
+      medicalNotes: 'Seasonal pollen allergy'
+    },
+    {
+      id: 'fam-2',
+      fullName: 'Suniti Roy',
+      relationship: 'Mother (Senior Citizen)',
+      age: '68 years',
+      bloodGroup: 'B+',
+      isMinor: false,
+      guardianConsent: false,
+      medicalNotes: 'Hypertension, takes Telmisartan 40mg'
+    }
+  ]);
+
+  const [newFamilyName, setNewFamilyName] = useState('');
+  const [newFamilyRel, setNewFamilyRel] = useState('Child');
+  const [newFamilyAge, setNewFamilyAge] = useState('');
+  const [newFamilyBg, setNewFamilyBg] = useState('O+');
+  const [showAddFamilyModal, setShowAddFamilyModal] = useState(false);
+
+  const handleAddFamilyMember = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newFamilyName.trim()) return;
+    const newMember = {
+      id: 'fam-' + Date.now(),
+      fullName: newFamilyName.trim(),
+      relationship: newFamilyRel,
+      age: newFamilyAge.trim() || 'Age unspecified',
+      bloodGroup: newFamilyBg,
+      isMinor: newFamilyRel.includes('Child'),
+      guardianConsent: true,
+      medicalNotes: 'No chronic conditions noted'
+    };
+    setFamilyMembers([...familyMembers, newMember]);
+    setNewFamilyName('');
+    setNewFamilyAge('');
+    setShowAddFamilyModal(false);
+  };
+
+  const handleRemoveFamilyMember = (id: string) => {
+    setFamilyMembers(familyMembers.filter(m => m.id !== id));
+  };
 
   // Mock patient appointments
   const appointments = [
@@ -160,11 +220,50 @@ export const PatientPortal: React.FC = () => {
           >
             Diagnostic Reports ({reports.length})
           </button>
+          <button
+            onClick={() => setActiveTab('family')}
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shrink-0 ${
+              activeTab === 'family'
+                ? 'bg-brand-teal text-white shadow-xs'
+                : 'bg-white text-brand-darkText border border-gray-200 hover:border-brand-teal'
+            }`}
+          >
+            Family Members ({familyMembers.length})
+          </button>
         </div>
 
         {/* Tab 1: Dashboard Overview */}
         {activeTab === 'dashboard' && (
-          <div className="space-y-8">
+          <div className="space-y-6">
+
+            {/* Profile Completion Status Widget */}
+            <div className="bg-white rounded-2xl border border-brand-teal/30 p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <div className="w-12 h-12 rounded-xl bg-[#D1F5FF] text-[#00A896] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-[#102A4C]">
+                      Health Profile Completion: 100%
+                    </h3>
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                      All 7 Steps Complete
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#64748B] mt-0.5">
+                    Personal, Address, Allergies, Emergency Contact, Medical History & Consents are up to date.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={() => navigate('/patient/onboarding')}
+                className="px-4 py-2 rounded-xl border border-[#00A896] text-[#00A896] hover:bg-[#00A896] hover:text-white text-xs font-semibold transition-all shrink-0"
+              >
+                Update Health Profile →
+              </button>
+            </div>
             
             {/* Urgent / Upcoming Consultation Card */}
             <div className="bg-gradient-to-r from-brand-lightAqua/60 to-white rounded-2xl border-2 border-brand-teal/40 p-6 shadow-card">
@@ -360,34 +459,156 @@ export const PatientPortal: React.FC = () => {
           </div>
         )}
 
-        {/* Tab 4: Reports */}
-        {activeTab === 'reports' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {reports.map((r) => (
-              <div key={r.id} className="bg-white p-5 rounded-2xl border border-brand-borderLight shadow-2xs flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">
-                      {r.status}
-                    </span>
-                    <span className="text-xs text-gray-400">{r.date}</span>
-                  </div>
-                  <h3 className="font-bold text-base text-brand-navy">{r.testName}</h3>
-                  <span className="text-xs text-gray-500 block mb-3">{r.centerName}</span>
-                  <p className="text-xs text-gray-600 bg-brand-bg p-3 rounded-xl leading-relaxed mb-4">
-                    {r.summary}
-                  </p>
-                </div>
-
-                <button
-                  onClick={() => setReportModal(r)}
-                  className="w-full py-2.5 rounded-full bg-brand-teal text-white text-xs font-semibold hover:bg-brand-tealDark transition-all flex items-center justify-center gap-1.5"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download Lab Certified PDF</span>
-                </button>
+        {/* Tab 5: Family Members */}
+        {activeTab === 'family' && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs">
+              <div>
+                <h3 className="text-base font-bold text-brand-navy">Family Healthcare Profiles</h3>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  Manage medical records, appointments, and guardian authorizations for family dependents.
+                </p>
               </div>
-            ))}
+              <button
+                onClick={() => setShowAddFamilyModal(true)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-semibold shadow-xs transition-all shrink-0"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add Family Member</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {familyMembers.map((member) => (
+                <div key={member.id} className="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-2xs flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="w-8 h-8 rounded-full bg-[#D1F5FF] text-[#00A896] flex items-center justify-center font-bold text-xs">
+                          {member.fullName[0]}
+                        </span>
+                        <div>
+                          <h4 className="font-bold text-sm text-[#102A4C]">{member.fullName}</h4>
+                          <span className="text-[11px] text-gray-500">{member.relationship} • {member.age}</span>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold text-[#00A896] bg-[#EBF8FF] px-2.5 py-0.5 rounded-full border border-cyan-100">
+                        {member.bloodGroup}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5 text-xs text-gray-600 bg-gray-50 p-3 rounded-xl mb-4">
+                      {member.isMinor && (
+                        <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          <span>Guardian consent authorized by parent</span>
+                        </div>
+                      )}
+                      <div>
+                        <span className="text-gray-400">Medical Notes:</span> {member.medicalNotes}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                    <button
+                      onClick={() => navigate('/doctors')}
+                      className="text-xs font-semibold text-[#00A896] hover:underline"
+                    >
+                      Book for {member.fullName.split(' ')[0]} →
+                    </button>
+                    <button
+                      onClick={() => handleRemoveFamilyMember(member.id)}
+                      className="text-gray-400 hover:text-red-500 text-xs flex items-center gap-1 p-1"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Add Family Member Modal */}
+            {showAddFamilyModal && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+                <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+                  <h3 className="text-lg font-bold font-serif text-[#102A4C] mb-1">Add Family Member</h3>
+                  <p className="text-xs text-gray-500 mb-4">Enter dependent information to manage bookings & records</p>
+                  
+                  <form onSubmit={handleAddFamilyMember} className="space-y-3.5">
+                    <div>
+                      <label className="block text-xs font-semibold text-[#152C49] mb-1">Full Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={newFamilyName}
+                        onChange={e => setNewFamilyName(e.target.value)}
+                        placeholder="e.g. Maya Roy"
+                        className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-[#152C49]"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-semibold text-[#152C49] mb-1">Relationship</label>
+                        <select
+                          value={newFamilyRel}
+                          onChange={e => setNewFamilyRel(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#152C49] bg-white"
+                        >
+                          <option value="Child (Son/Daughter)">Child</option>
+                          <option value="Spouse">Spouse</option>
+                          <option value="Parent (Mother/Father)">Parent</option>
+                          <option value="Sibling">Sibling</option>
+                          <option value="Other Dependent">Other</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-[#152C49] mb-1">Blood Group</label>
+                        <select
+                          value={newFamilyBg}
+                          onChange={e => setNewFamilyBg(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs text-[#152C49] bg-white"
+                        >
+                          {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(bg => (
+                            <option key={bg} value={bg}>{bg}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-[#152C49] mb-1">Age / Date of Birth</label>
+                      <input
+                        type="text"
+                        value={newFamilyAge}
+                        onChange={e => setNewFamilyAge(e.target.value)}
+                        placeholder="e.g. 8 years or 2016-04-12"
+                        className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-[#152C49]"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-end gap-2 pt-3 border-t border-gray-100">
+                      <button
+                        type="button"
+                        onClick={() => setShowAddFamilyModal(false)}
+                        className="px-4 py-2 rounded-full border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="px-5 py-2 rounded-full bg-brand-teal text-white text-xs font-semibold hover:bg-brand-tealDark"
+                      >
+                        Save Profile
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
           </div>
         )}
 

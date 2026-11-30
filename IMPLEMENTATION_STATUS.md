@@ -19,7 +19,7 @@
 | **Phase 7** | Diagnostic Center Portal (`/diagnostic-center`) | Completed | Yes | Sample dispatch queue, test catalog, report upload with PDF generation |
 | **Phase 8** | Admin Portal (`/admin`) | Completed | Yes | Doctor verification review, platform commission settings, audit logs |
 | **Phase 9** | Integrations & External Services | Completed | Yes | Razorpay order & signature check, Jitsi Meet rooms, private storage |
-| **Phase 10** | Testing, Hardening & Security | Completed | Yes | 6/6 automated Vitest integration tests passing, zero compile errors |
+| **Phase 10** | Testing, Hardening & Security | Completed | Yes | 18/18 automated Vitest integration tests passing, zero compile errors |
 | **Phase 11** | Production Readiness & Documentation | Completed | Yes | PRD, Architecture, DB schema, API docs, Security & Deployment guides |
 
 ---
@@ -48,7 +48,13 @@
 - [x] Resource-level authorization & privacy guards
 
 ### 3. Patient Portal (`/patient`)
-- [x] Patient Dashboard (Upcoming appointments, pending tests, quick actions)
+- [x] Multi-Step Health Profile Onboarding Wizard (`/patient/onboarding`) (7 Steps: Personal, Address, Medical Info, Emergency Contact, Medical History, Document Vault, Review & Consent)
+- [x] Separate Prisma models for PatientProfile, PatientAddress, EmergencyContact, MedicalHistory, PatientAllergy, PatientMedication, PatientSurgery, MedicalDocument, MedicalRecordConsent, FamilyMember
+- [x] Shared Zod schemas for all onboarding steps with inline validation and required vs optional field distinction
+- [x] Auto-save & leave-and-resume capability with profile completion percentage tracking
+- [x] Encrypted Medical Document Vault with short-lived signed URLs for doctor/diagnostic review
+- [x] Family Member management with guardian authorization support for minors
+- [x] Patient Dashboard with Profile Completion status card and direct update links
 - [x] Appointment Booking & Razorpay checkout simulation
 - [x] Jitsi Video Consultation Join Room with active video and audio
 - [x] Prescriptions list & PDF viewer/download

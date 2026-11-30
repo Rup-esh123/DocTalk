@@ -96,31 +96,167 @@ model User {
   @@index([role])
 }
 
-// 2. Patient Domain
+// 2. Patient Domain & Comprehensive Health Profile
 model PatientProfile {
-  id                   String        @id @default(uuid())
-  userId               String        @unique
-  user                 User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                          String                 @id @default(uuid())
+  userId                      String                 @unique
+  user                        User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName                    String
+  avatarUrl                   String?
+  dateOfBirth                 DateTime?
+  gender                      String?
+  bloodGroup                  String?
+  preferredLanguage           String                 @default("English")
+  accessibilityRequirements  String?
+  onboardingCompleted         Boolean                @default(false)
+  currentOnboardingStep       Int                    @default(1)
+  profileCompletionPercentage Int                    @default(15)
+  createdAt                   DateTime               @default(now())
+  updatedAt                   DateTime               @updatedAt
+
+  address                     PatientAddress?
+  emergencyContacts           EmergencyContact[]
+  medicalHistory              MedicalHistory?
+  allergies                   PatientAllergy[]
+  medications                 PatientMedication[]
+  surgeries                   PatientSurgery[]
+  medicalDocuments            MedicalDocument[]
+  consents                    MedicalRecordConsent[]
+  familyMembers               FamilyMember[]
+
+  appointments                Appointment[]
+  diagnosticBookings          DiagnosticBooking[]
+  medicalRecords              MedicalRecord[]
+  prescriptions               Prescription[]
+  reports                     DiagnosticReport[]
+}
+
+model PatientAddress {
+  id              String         @id @default(uuid())
+  patientId       String         @unique
+  patient         PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  country         String         @default("India")
+  state           String         @default("West Bengal")
+  city            String         @default("Kolkata")
+  pincode         String
+  fullAddress     String
+  landmark        String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model EmergencyContact {
+  id              String         @id @default(uuid())
+  patientId       String
+  patient         PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  name            String
+  relationship    String
+  phone           String
+  secondaryPhone  String?
+  isPrimary       Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([patientId])
+}
+
+model MedicalHistory {
+  id                   String         @id @default(uuid())
+  patientId            String         @unique
+  patient              PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  pastIllnesses        String[]       @default([])
+  hospitalizations     String?
+  ongoingTreatments    String?
+  familyMedicalHistory String?
+  chronicConditions    String[]       @default([])
+  lifestyleNotes       String?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+}
+
+model PatientAllergy {
+  id          String         @id @default(uuid())
+  patientId   String
+  patient     PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  allergen    String
+  severity    String         @default("MODERATE")
+  reaction    String?
+  diagnosedAt DateTime?
+  createdAt   DateTime       @default(now())
+
+  @@index([patientId])
+}
+
+model PatientMedication {
+  id           String         @id @default(uuid())
+  patientId    String
+  patient      PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  name         String
+  dosage       String?
+  prescribedBy String?
+  startDate    DateTime?
+  isOngoing    Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+
+  @@index([patientId])
+}
+
+model PatientSurgery {
+  id          String         @id @default(uuid())
+  patientId   String
+  patient     PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  procedure   String
+  hospital    String?
+  surgeryYear Int?
+  notes       String?
+  createdAt   DateTime       @default(now())
+
+  @@index([patientId])
+}
+
+model MedicalDocument {
+  id            String         @id @default(uuid())
+  patientId     String
+  patient       PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  documentType  String
+  title         String
+  fileUrl       String
+  fileSizeBytes Int            @default(0)
+  mimeType      String         @default("application/pdf")
+  isVerified    Boolean        @default(false)
+  uploadedAt    DateTime       @default(now())
+
+  @@index([patientId])
+}
+
+model MedicalRecordConsent {
+  id                         String         @id @default(uuid())
+  patientId                  String         @unique
+  patient                    PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  shareWithConsultingDoctors Boolean        @default(true)
+  shareWithDiagnosticCenters Boolean        @default(true)
+  receiveHealthReminders     Boolean        @default(true)
+  agreedToDataPolicy         Boolean        @default(true)
+  consentedAt                DateTime       @default(now())
+  updatedAt                  DateTime       @updatedAt
+}
+
+model FamilyMember {
+  id                   String         @id @default(uuid())
+  patientId            String
+  patient              PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
   fullName             String
-  avatarUrl            String?
+  relationship         String
   dateOfBirth          DateTime?
   gender               String?
   bloodGroup           String?
-  address              String?
-  city                 String        @default("Kolkata")
-  pincode              String?
-  emergencyContactName String?
-  emergencyContactPhone String?
-  allergies            String[]      @default([])
-  medicalConditions    String[]      @default([])
-  createdAt            DateTime      @default(now())
-  updatedAt            DateTime      @updatedAt
+  isMinor              Boolean        @default(false)
+  guardianConsentGiven Boolean        @default(false)
+  medicalNotes         String?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
 
-  appointments         Appointment[]
-  diagnosticBookings   DiagnosticBooking[]
-  medicalRecords       MedicalRecord[]
-  prescriptions        Prescription[]
-  reports              DiagnosticReport[]
+  @@index([patientId])
 }
 
 // 3. Doctor Domain

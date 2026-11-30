@@ -1,0 +1,69 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Navbar } from './components/common/Navbar';
+import { Footer } from './components/common/Footer';
+import { HomePage } from './pages/HomePage';
+import { DoctorListingPage } from './pages/DoctorListingPage';
+import { DiagnosticsPage } from './pages/DiagnosticsPage';
+import { PatientPortal } from './pages/PatientPortal';
+import { DoctorPortal } from './pages/DoctorPortal';
+import { DiagnosticCenterPortal } from './pages/DiagnosticCenterPortal';
+import { AdminPortal } from './pages/AdminPortal';
+import { 
+  AboutPage, 
+  ContactPage, 
+  PrivacyPolicyPage, 
+  TermsPage, 
+  RefundPolicyPage, 
+  MedicalDisclaimerPage 
+} from './pages/InfoPages';
+import { AuthProvider } from './context/AuthContext';
+import { LocationProvider } from './context/LocationContext';
+
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
+export const App: React.FC = () => {
+  return (
+    <AuthProvider>
+      <LocationProvider>
+        <Router>
+          <ScrollToTop />
+          <div className="flex flex-col min-h-screen">
+            <Navbar />
+            <main className="flex-1">
+              <Routes>
+                {/* Public Discovery */}
+                <Route path="/" element={<HomePage />} />
+                <Route path="/doctors" element={<DoctorListingPage />} />
+                <Route path="/diagnostics" element={<DiagnosticsPage />} />
+
+                {/* Portals */}
+                <Route path="/patient" element={<PatientPortal />} />
+                <Route path="/doctor" element={<DoctorPortal />} />
+                <Route path="/diagnostic-center" element={<DiagnosticCenterPortal />} />
+                <Route path="/admin" element={<AdminPortal />} />
+
+                {/* Info & Legal */}
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="/refund-policy" element={<RefundPolicyPage />} />
+                <Route path="/medical-disclaimer" element={<MedicalDisclaimerPage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </Router>
+      </LocationProvider>
+    </AuthProvider>
+  );
+};
+
+export default App;

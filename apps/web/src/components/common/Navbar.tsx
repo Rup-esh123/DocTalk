@@ -25,7 +25,7 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all">
       <div className="w-full px-4 sm:px-6 lg:px-8 h-[84px] flex items-center justify-between">
-        
+
         {/* Logo */}
         <Link to="/" className="flex items-center shrink-0">
           <img
@@ -37,47 +37,35 @@ export const Navbar: React.FC = () => {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-6 text-[14px] font-medium text-[#152C49]">
+
           <Link
             to="/"
-            className={`px-2 py-1.5 transition-colors ${
-              isHome ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
-            }`}
+            className={`px-2 py-1.5 transition-colors ${isHome ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
+              }`}
           >
             Home
           </Link>
 
           <Link
             to="/doctors"
-            className={`px-2 py-1.5 transition-colors ${
-              isDoctors ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
-            }`}
+            className={`px-2 py-1.5 transition-colors ${isDoctors ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
+              }`}
           >
             Find Doctors
           </Link>
 
           <Link
-            to="/doctors?type=ONLINE"
-            className={`px-2 py-1.5 transition-colors ${
-              isOnline ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
-            }`}
-          >
-            Online Consultation
-          </Link>
-
-          <Link
             to="/diagnostics"
-            className={`px-2 py-1.5 transition-colors ${
-              isDiagnostics ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
-            }`}
+            className={`px-2 py-1.5 transition-colors ${isDiagnostics ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
+              }`}
           >
             Diagnostics
           </Link>
 
           <Link
             to="/about"
-            className={`px-2 py-1.5 transition-colors ${
-              isAbout ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
-            }`}
+            className={`px-2 py-1.5 transition-colors ${isAbout ? 'text-[#00A896] font-semibold' : 'hover:text-[#00A896]'
+              }`}
           >
             About Us
           </Link>

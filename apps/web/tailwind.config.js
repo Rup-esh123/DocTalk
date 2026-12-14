@@ -23,8 +23,9 @@ export default {
         }
       },
       fontFamily: {
-        serif: ['Merriweather', 'serif'],
-        sans: ['Poppins', 'system-ui', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'card': '0 4px 20px -2px rgba(16, 42, 76, 0.06)',

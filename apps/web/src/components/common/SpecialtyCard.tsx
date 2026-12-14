@@ -38,7 +38,7 @@ export const SpecialtyCard: React.FC<SpecialtyCardProps> = ({
 
         {/* Text Content */}
         <div className="px-4 pt-2 pb-3 text-left">
-          <h3 className="text-[14.5px] font-bold text-[#102A4C] group-hover:text-[#008C7E] transition-colors leading-snug">
+          <h3 className="text-[14.5px] font-heading font-semibold text-[#102A4C] group-hover:text-[#008C7E] transition-colors leading-snug">
             {name}
           </h3>
 

@@ -8,21 +8,9 @@ export const ExploreSpecialties: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <section
-      className="relative overflow-hidden py-16 md:py-20"
-      style={{
-        background: 'linear-gradient(180deg, #F6FBFF 0%, #EDF8FD 100%)',
-      }}
-    >
-      {/* Subtle decorative aqua glow at top right */}
-      <div
-        className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none opacity-60"
-        style={{
-          background: 'radial-gradient(circle, #BCEEF4 0%, transparent 70%)',
-        }}
-      />
+    <section className="relative overflow-hidden py-16 md:py-20 bg-transparent">
 
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 relative z-10">
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">

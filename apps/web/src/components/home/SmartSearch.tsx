@@ -46,8 +46,8 @@ export const SmartSearch: React.FC = () => {
   };
 
   return (
-    <div id="search-panel" className="max-w-[1220px] mx-auto px-4 sm:px-6 -mt-10 relative z-20">
-      <div className="bg-white rounded-[22px] shadow-[0_20px_50px_rgba(16,42,76,0.08)] border border-gray-100 p-5 sm:p-6 transition-all">
+    <div id="search-panel" className="max-w-[1260px] mx-auto px-4 sm:px-6 -mt-8 relative z-20">
+      <div className="bg-white/95 backdrop-blur-md rounded-[22px] shadow-[0_20px_50px_rgba(16,42,76,0.08)] border border-white p-5 sm:p-6 transition-all">
         
         {/* Mode Switcher Tabs */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-6 pb-3 border-b border-gray-100">

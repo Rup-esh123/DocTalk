@@ -84,9 +84,9 @@ export const RegisterPage: React.FC = () => {
         {/* Logo */}
         <Link to="/" className="flex items-center shrink-0">
           <img
-            src="/doctalk-logo.jpg"
+            src="/doctalk-logo-light.png"
             alt="DocTalk"
-            className="h-14 w-auto object-contain mix-blend-multiply"
+            className="h-14 w-auto object-contain"
           />
         </Link>
 

@@ -32,9 +32,9 @@ export const Footer: React.FC = () => {
             {/* Logo */}
             <Link to="/" className="inline-block">
               <img
-                src="/doctalk-logo.jpg"
+                src="/doctalk-logo-dark.png"
                 alt="DocTalk"
-                className="h-12 w-auto object-contain rounded-xl bg-white px-3 py-1.5"
+                className="h-12 w-auto object-contain"
               />
             </Link>
 

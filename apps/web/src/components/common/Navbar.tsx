@@ -24,14 +24,14 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-[76px] flex items-center justify-between">
+      <div className="w-full px-4 sm:px-6 lg:px-8 h-[84px] flex items-center justify-between">
         
         {/* Logo */}
         <Link to="/" className="flex items-center shrink-0">
           <img
             src="/doctalk-logo.jpg"
             alt="DocTalk"
-            className="h-11 w-auto object-contain"
+            className="h-14 w-auto object-contain mix-blend-multiply"
           />
         </Link>
 

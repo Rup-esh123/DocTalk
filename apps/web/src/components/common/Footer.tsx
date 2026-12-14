@@ -30,21 +30,13 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-3 space-y-4">
             
             {/* Logo */}
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#00A896] to-[#00C9A7] flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 10.5h-5.5V5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v5.5H5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5h5.5V19c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-5.5H19c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5z"/>
-                </svg>
-              </div>
-              <div>
-                <span className="text-xl font-bold font-serif text-white tracking-tight block leading-tight">
-                  DocTalk
-                </span>
-                <span className="text-[10px] text-gray-400 font-medium block">
-                  Better Care. Closer to You.
-                </span>
-              </div>
-            </div>
+            <Link to="/" className="inline-block">
+              <img
+                src="/doctalk-logo.jpg"
+                alt="DocTalk"
+                className="h-12 w-auto object-contain rounded-xl bg-white px-3 py-1.5"
+              />
+            </Link>
 
             <p className="text-xs text-gray-400 leading-relaxed max-w-xs">
               A comprehensive healthcare platform connecting patients, doctors, and diagnostic centers.

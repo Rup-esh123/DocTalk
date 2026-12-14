@@ -66,8 +66,6 @@ export const SpecialtiesPage: React.FC = () => {
                 doctorCount={spec.doctorCount}
                 description={spec.description}
                 bannerSrc={spec.bannerSrc}
-                icon={spec.icon}
-                iconBg={spec.iconBg}
                 onClick={() => navigate(`/doctors?specialty=${spec.slug}`)}
               />
             ))}

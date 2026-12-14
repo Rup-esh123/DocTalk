@@ -67,20 +67,12 @@ export const LoginPage: React.FC = () => {
       {/* Top Header */}
       <header className="w-full max-w-[1400px] mx-auto px-6 sm:px-12 py-6 flex items-center justify-between z-20">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#00A896] to-[#00C9A7] flex items-center justify-center shadow-xs">
-            <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 10.5h-5.5V5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v5.5H5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5h5.5V19c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-5.5H19c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5z"/>
-            </svg>
-          </div>
-          <div>
-            <span className="text-[22px] font-bold font-serif text-[#102A4C] tracking-tight block leading-tight">
-              DocTalk
-            </span>
-            <span className="text-[11px] font-medium text-[#64748B] tracking-normal block -mt-0.5">
-              Better Care. Closer to You.
-            </span>
-          </div>
+        <Link to="/" className="flex items-center shrink-0">
+          <img
+            src="/doctalk-logo.jpg"
+            alt="DocTalk"
+            className="h-14 w-auto object-contain mix-blend-multiply"
+          />
         </Link>
 
         {/* Right Nav */}

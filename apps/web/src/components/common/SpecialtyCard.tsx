@@ -6,8 +6,6 @@ export interface SpecialtyCardProps {
   doctorCount: string;
   description: string;
   bannerSrc: string;
-  icon: React.ReactNode;
-  iconBg: string;
   onClick: () => void;
 }
 
@@ -16,8 +14,6 @@ export const SpecialtyCard: React.FC<SpecialtyCardProps> = ({
   doctorCount,
   description,
   bannerSrc,
-  icon,
-  iconBg,
   onClick,
 }) => {
   return (
@@ -26,24 +22,18 @@ export const SpecialtyCard: React.FC<SpecialtyCardProps> = ({
       className="bg-white rounded-2xl border border-gray-100 hover:border-[#00A896] overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-200 shadow-[0_4px_18px_rgba(16,42,76,0.04)] hover:shadow-[0_12px_28px_rgba(0,168,150,0.14)] hover:-translate-y-0.5 group"
     >
       <div>
-        {/* Top Visual Header with Icon Badge + Right Illustration */}
+        {/* Top Visual Header */}
         <div className="relative h-[86px] bg-gradient-to-r from-[#F4FAFF] to-[#EBF7FD] overflow-hidden">
           <img
             src={bannerSrc}
             alt={name}
-            className="absolute right-0 top-0 h-full w-[62%] object-cover object-center select-none transition-transform duration-300 group-hover:scale-105"
+            className="absolute right-0 top-0 h-full w-[68%] object-cover object-center select-none transition-transform duration-300 group-hover:scale-105"
             draggable={false}
             style={{
               maskImage: 'linear-gradient(to right, transparent 0%, black 25%)',
               WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 25%)',
             }}
           />
-
-          <div
-            className={`absolute bottom-2.5 left-4 w-9 h-9 rounded-xl ${iconBg} flex items-center justify-center shadow-2xs border border-white/80 z-10`}
-          >
-            {icon}
-          </div>
         </div>
 
         {/* Text Content */}

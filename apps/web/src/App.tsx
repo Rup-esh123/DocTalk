@@ -5,6 +5,7 @@ import { Footer } from './components/common/Footer';
 import { HomePage } from './pages/HomePage';
 import { DoctorListingPage } from './pages/DoctorListingPage';
 import { DiagnosticsPage } from './pages/DiagnosticsPage';
+import { SpecialtiesPage } from './pages/SpecialtiesPage';
 import { PatientPortal } from './pages/PatientPortal';
 import { DoctorPortal } from './pages/DoctorPortal';
 import { DiagnosticCenterPortal } from './pages/DiagnosticCenterPortal';
@@ -43,6 +44,7 @@ const AppContent: React.FC = () => {
           {/* Public Discovery */}
           <Route path="/" element={<HomePage />} />
           <Route path="/doctors" element={<DoctorListingPage />} />
+          <Route path="/specialties" element={<SpecialtiesPage />} />
           <Route path="/diagnostics" element={<DiagnosticsPage />} />
 
           {/* Authentication Pages */}

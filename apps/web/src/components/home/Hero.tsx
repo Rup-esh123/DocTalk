@@ -1,113 +1,106 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Video, FlaskConical, Lock, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  ShieldCheck,
+  Video,
+  FlaskConical,
+  Lock,
+} from 'lucide-react';
 
 export const Hero: React.FC = () => {
   const navigate = useNavigate();
 
   return (
     <section
-      className="relative w-full overflow-hidden"
-      style={{ background: 'linear-gradient(160deg, #EBF8FF 0%, #DFF4FB 60%, #D1F5FF 100%)' }}
+      className="relative w-full overflow-hidden pt-10 pb-20 lg:pt-14 lg:pb-24"
+      style={{
+        background: 'linear-gradient(135deg, #F3FAFF 0%, #E4F7FC 52%, #D4F3FA 100%)',
+      }}
     >
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] items-center min-h-[380px] lg:min-h-[400px]">
+      {/* Subtle organic wave shapes in background */}
+      <svg
+        className="absolute bottom-0 left-0 w-[420px] h-[220px] pointer-events-none opacity-60"
+        viewBox="0 0 420 220"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M-30 150C40 110 120 130 190 175C250 210 340 205 420 220H-30V150Z"
+          fill="#BCEEF4"
+          fillOpacity="0.55"
+        />
+      </svg>
+      <svg
+        className="absolute bottom-0 right-0 w-[520px] h-[340px] pointer-events-none opacity-65"
+        viewBox="0 0 520 340"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M520 60C440 70 390 140 340 190C280 250 180 260 110 340H520V60Z"
+          fill="#ACEBF2"
+          fillOpacity="0.6"
+        />
+      </svg>
 
-          {/* ── LEFT: All Text Content ── */}
-          <div className="flex flex-col gap-5 py-10 lg:py-14 pr-0 lg:pr-10 z-10 relative">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 relative z-10">
+        <div className="max-w-[680px] flex flex-col gap-5 py-2 lg:py-4">
 
-            {/* Tagline row */}
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#00A896]">
-                YOUR HEALTHCARE PARTNER
-              </span>
-              <span className="h-px w-10 bg-[#00A896] flex-shrink-0" />
-            </div>
+          {/* Headline */}
+          <h1 className="font-serif leading-[1.12] tracking-tight">
+            <span className="block text-[#102A4C] text-[38px] sm:text-[46px] lg:text-[54px] font-bold">
+              Healthcare That
+            </span>
+            <span className="block text-[#00A896] text-[38px] sm:text-[46px] lg:text-[54px] font-bold">
+              Fits Your Life.
+            </span>
+          </h1>
 
-            {/* Headline */}
-            <h1 className="font-serif leading-[1.15] tracking-tight">
-              <span className="block text-[#152C49] text-[40px] lg:text-[52px] font-bold">
-                Healthcare That
-              </span>
-              <span className="block text-[#00A896] text-[40px] lg:text-[52px] font-bold">
-                Fits Your Life.
-              </span>
-            </h1>
+          {/* Supporting text */}
+          <p className="text-[#475569] text-[14.5px] sm:text-[15.5px] leading-relaxed max-w-[480px] pt-1">
+            Find trusted doctors, consult online, and access diagnostic services — all through one simple, secure platform.
+          </p>
 
-            {/* Supporting text */}
-            <p className="text-[#64748B] text-[14px] lg:text-[15px] leading-relaxed max-w-[400px]">
-              Find trusted doctors, consult online, and access diagnostic services — all through one simple, secure platform.
-            </p>
-
-            {/* Buttons */}
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => navigate('/doctors')}
-                className="inline-flex items-center gap-2 px-6 py-[10px] rounded-full bg-[#00A896] text-white text-sm font-semibold hover:bg-[#008a7a] transition-colors shadow-sm"
-              >
-                Find a Doctor <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => navigate('/diagnostics')}
-                className="inline-flex items-center px-6 py-[10px] rounded-full border-2 border-[#00A896] text-[#00A896] text-sm font-semibold hover:bg-white/60 transition-colors bg-transparent"
-              >
-                Explore Diagnostics
-              </button>
-            </div>
-
-            {/* Trust Indicators */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-              {[
-                { icon: <ShieldCheck className="w-4 h-4" />, top: 'Verified', bottom: 'Providers' },
-                { icon: <Video className="w-4 h-4" />, top: 'Online', bottom: 'Consultations' },
-                { icon: <FlaskConical className="w-4 h-4" />, top: 'Wide Range', bottom: 'of Tests' },
-                { icon: <Lock className="w-4 h-4" />, top: 'Secure', bottom: 'Medical Records' },
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <span className="text-[#00A896] flex-shrink-0">{item.icon}</span>
-                  <div>
-                    <div className="text-[12px] font-semibold text-[#152C49] leading-tight">{item.top}</div>
-                    <div className="text-[11px] text-[#64748B] leading-tight">{item.bottom}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* ── RIGHT: Aqua Blob + Doctor Photo + Badge ── */}
-          <div className="relative hidden lg:block h-[400px]">
-
-            {/* Large organic aqua blob behind the doctor */}
-            <div
-              className="absolute"
-              style={{
-                width: '360px',
-                height: '360px',
-                background: 'radial-gradient(circle at 55% 48%, #A8ECEB 0%, #78E3FD 55%, #B6F2F0 85%, transparent 100%)',
-                borderRadius: '48% 52% 42% 58% / 50% 44% 56% 50%',
-                top: '50%',
-                right: '-24px',
-                transform: 'translateY(-50%)',
-                zIndex: 1,
-              }}
-            />
-
-
-            {/* Trusted by patients badge */}
-            <div
-              className="absolute flex items-center gap-2.5 bg-white/95 rounded-2xl px-4 py-2.5 shadow-lg border border-gray-100"
-              style={{ bottom: '24px', right: '0px', zIndex: 3 }}
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <button
+              onClick={() => navigate('/doctors')}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#009688] to-[#00A896] text-white text-sm font-semibold hover:from-[#008275] hover:to-[#008f80] transition-all shadow-md shadow-[#00A896]/25 active:scale-95"
             >
-              <div className="w-9 h-9 rounded-full bg-[#EBF8FF] flex items-center justify-center flex-shrink-0">
-                <Users className="w-5 h-5 text-[#00A896]" />
-              </div>
-              <div>
-                <div className="text-[12px] font-semibold text-[#152C49] leading-tight">Trusted by patients</div>
-                <div className="text-[12px] font-bold text-[#00A896] leading-tight">across Kolkata</div>
-              </div>
-            </div>
+              <span>Find a Doctor</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
 
+            <button
+              onClick={() => navigate('/doctors?type=ONLINE')}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#00A896]/40 bg-white/80 backdrop-blur-xs text-[#00A896] text-sm font-semibold hover:bg-white transition-all shadow-2xs active:scale-95"
+            >
+              <Video className="w-4 h-4" />
+              <span>Consult Online</span>
+            </button>
           </div>
+
+          {/* 4 Trust Indicators (no divider lines between them) */}
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-3">
+            {[
+              { icon: <ShieldCheck className="w-[18px] h-[18px]" />, top: 'Verified', bottom: 'Doctors' },
+              { icon: <Video className="w-[18px] h-[18px]" />, top: 'Online', bottom: 'Consultations' },
+              { icon: <FlaskConical className="w-[18px] h-[18px]" />, top: 'Wide Range', bottom: 'of Tests' },
+              { icon: <Lock className="w-[18px] h-[18px]" />, top: 'Secure', bottom: '& Private' },
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-white/80 border border-[#00A896]/20 flex items-center justify-center text-[#00A896] shrink-0 shadow-2xs">
+                  {item.icon}
+                </div>
+                <div>
+                  <div className="text-[12px] font-bold text-[#102A4C] leading-tight">{item.top}</div>
+                  <div className="text-[11px] text-[#64748B] leading-tight">{item.bottom}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
         </div>
       </div>
     </section>

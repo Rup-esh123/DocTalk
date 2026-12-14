@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Video, FlaskConical, Search, MapPin, Calendar, ChevronDown, Clock } from 'lucide-react';
+import {
+  Video,
+  FlaskConical,
+  Search,
+  MapPin,
+  Calendar,
+  ChevronDown,
+  Clock,
+  Stethoscope,
+} from 'lucide-react';
 import { SPECIALTIES } from '../../data/mockData';
 import { useLocation } from '../../context/LocationContext';
 
@@ -10,6 +19,7 @@ export const SmartSearch: React.FC = () => {
   const [query, setQuery] = useState('');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
+  const [center, setCenter] = useState('');
   const { selectedCity, setSelectedCity, availableCities } = useLocation();
   const navigate = useNavigate();
 
@@ -18,6 +28,7 @@ export const SmartSearch: React.FC = () => {
     if (activeTab === 'diagnostics') {
       const params = new URLSearchParams();
       if (query) params.set('q', query);
+      if (center) params.set('center', center);
       if (selectedCity) params.set('city', selectedCity);
       navigate(`/diagnostics?${params.toString()}`);
     } else {
@@ -26,38 +37,41 @@ export const SmartSearch: React.FC = () => {
       if (query) params.set('q', query);
       if (selectedCity) params.set('city', selectedCity);
       if (date) params.set('date', date);
-      if (activeTab === 'online') params.set('type', 'ONLINE');
+      if (activeTab === 'online') {
+        params.set('type', 'ONLINE');
+        if (time) params.set('time', time);
+      }
       navigate(`/doctors?${params.toString()}`);
     }
   };
 
   return (
-    <div id="search-panel" className="max-w-[1240px] mx-auto px-4 sm:px-6 -mt-8 relative z-20">
-      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-floating border border-brand-borderLight p-4 sm:p-6 transition-all">
+    <div id="search-panel" className="max-w-[1220px] mx-auto px-4 sm:px-6 -mt-10 relative z-20">
+      <div className="bg-white rounded-[22px] shadow-[0_20px_50px_rgba(16,42,76,0.08)] border border-gray-100 p-5 sm:p-6 transition-all">
         
         {/* Mode Switcher Tabs */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-4 pb-5 border-b border-gray-100">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-6 pb-3 border-b border-gray-100">
           
           <button
             type="button"
             onClick={() => setActiveTab('doctor')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+            className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-all relative ${
               activeTab === 'doctor'
-                ? 'bg-brand-lightAqua/70 text-brand-teal shadow-2xs'
-                : 'text-brand-darkText hover:text-brand-teal hover:bg-gray-50'
+                ? 'bg-[#E6F8F6] text-[#00A896] rounded-xl border-b-2 border-[#00A896]'
+                : 'text-[#152C49] hover:text-[#00A896] hover:bg-gray-50 rounded-xl'
             }`}
           >
-            <User className="w-4 h-4" />
+            <Search className="w-4 h-4" />
             <span>Find a Doctor</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('online')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+            className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-all relative ${
               activeTab === 'online'
-                ? 'bg-brand-lightAqua/70 text-brand-teal shadow-2xs'
-                : 'text-brand-darkText hover:text-brand-teal hover:bg-gray-50'
+                ? 'bg-[#E6F8F6] text-[#00A896] rounded-xl border-b-2 border-[#00A896]'
+                : 'text-[#152C49] hover:text-[#00A896] hover:bg-gray-50 rounded-xl'
             }`}
           >
             <Video className="w-4 h-4" />
@@ -67,10 +81,10 @@ export const SmartSearch: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('diagnostics')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+            className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-all relative ${
               activeTab === 'diagnostics'
-                ? 'bg-brand-lightAqua/70 text-brand-teal shadow-2xs'
-                : 'text-brand-darkText hover:text-brand-teal hover:bg-gray-50'
+                ? 'bg-[#E6F8F6] text-[#00A896] rounded-xl border-b-2 border-[#00A896]'
+                : 'text-[#152C49] hover:text-[#00A896] hover:bg-gray-50 rounded-xl'
             }`}
           >
             <FlaskConical className="w-4 h-4" />
@@ -80,20 +94,21 @@ export const SmartSearch: React.FC = () => {
         </div>
 
         {/* Dynamic Form Row */}
-        <form onSubmit={handleSearch} className="pt-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+        <form onSubmit={handleSearch} className="pt-4 grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
           
           {activeTab === 'doctor' && (
             <>
               {/* Field 1: Specialty */}
               <div className="md:col-span-3">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Specialty
                 </label>
                 <div className="relative">
+                  <Stethoscope className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5 pointer-events-none" />
                   <select
                     value={specialty}
                     onChange={(e) => setSpecialty(e.target.value)}
-                    className="w-full h-11 px-3.5 pr-8 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal focus:ring-1 focus:ring-brand-teal outline-hidden bg-white appearance-none cursor-pointer"
+                    className="w-full h-11 pl-10 pr-8 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] focus:ring-1 focus:ring-[#00A896] outline-hidden bg-white appearance-none cursor-pointer"
                   >
                     <option value="">Select specialty</option>
                     {SPECIALTIES.map((spec) => (
@@ -102,59 +117,59 @@ export const SmartSearch: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-gray-400 absolute right-3 top-3.5 pointer-events-none" />
+                  <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3 top-3.5 pointer-events-none" />
                 </div>
               </div>
 
               {/* Field 2: Doctor Name */}
               <div className="md:col-span-3">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Doctor Name
                 </label>
                 <div className="relative">
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5 pointer-events-none" />
                   <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search doctor name"
-                    className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal focus:ring-1 focus:ring-brand-teal outline-hidden placeholder:text-gray-400"
+                    className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] focus:ring-1 focus:ring-[#00A896] outline-hidden placeholder:text-gray-400"
                   />
                 </div>
               </div>
 
               {/* Field 3: Location */}
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Location
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 pointer-events-none" />
+                  <MapPin className="w-4 h-4 text-[#64748B] absolute left-3 top-3.5 pointer-events-none" />
                   <select
                     value={selectedCity}
                     onChange={(e) => setSelectedCity(e.target.value)}
-                    className="w-full h-11 pl-9 pr-7 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal focus:ring-1 focus:ring-brand-teal outline-hidden bg-white appearance-none cursor-pointer"
+                    className="w-full h-11 pl-9 pr-7 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] focus:ring-1 focus:ring-[#00A896] outline-hidden bg-white appearance-none cursor-pointer"
                   >
                     {availableCities.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-gray-400 absolute right-2.5 top-3.5 pointer-events-none" />
+                  <ChevronDown className="w-4 h-4 text-gray-500 absolute right-2.5 top-3.5 pointer-events-none" />
                 </div>
               </div>
 
               {/* Field 4: Appointment Date */}
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Appointment Date
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 pointer-events-none" />
+                  <Calendar className="w-4 h-4 text-[#64748B] absolute left-3 top-3.5 pointer-events-none" />
                   <input
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full h-11 pl-9 pr-2 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal focus:ring-1 focus:ring-brand-teal outline-hidden"
+                    className="w-full h-11 pl-9 pr-2 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] focus:ring-1 focus:ring-[#00A896] outline-hidden"
                   />
                 </div>
               </div>
@@ -165,14 +180,15 @@ export const SmartSearch: React.FC = () => {
             <>
               {/* Field 1: Specialty */}
               <div className="md:col-span-3">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Specialty
                 </label>
                 <div className="relative">
+                  <Stethoscope className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5 pointer-events-none" />
                   <select
                     value={specialty}
                     onChange={(e) => setSpecialty(e.target.value)}
-                    className="w-full h-11 px-3.5 pr-8 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal focus:ring-1 focus:ring-brand-teal outline-hidden bg-white appearance-none cursor-pointer"
+                    className="w-full h-11 pl-10 pr-8 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] focus:ring-1 focus:ring-[#00A896] outline-hidden bg-white appearance-none cursor-pointer"
                   >
                     <option value="">Select specialty</option>
                     {SPECIALTIES.map((spec) => (
@@ -181,61 +197,61 @@ export const SmartSearch: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-gray-400 absolute right-3 top-3.5 pointer-events-none" />
+                  <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3 top-3.5 pointer-events-none" />
                 </div>
               </div>
 
               {/* Field 2: Doctor Name */}
               <div className="md:col-span-3">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Doctor Name
                 </label>
                 <div className="relative">
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5 pointer-events-none" />
                   <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search doctor name"
-                    className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal focus:ring-1 focus:ring-brand-teal outline-hidden placeholder:text-gray-400"
+                    className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] focus:ring-1 focus:ring-[#00A896] outline-hidden placeholder:text-gray-400"
                   />
                 </div>
               </div>
 
               {/* Field 3: Preferred Date */}
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Preferred Date
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 pointer-events-none" />
+                  <Calendar className="w-4 h-4 text-[#64748B] absolute left-3 top-3.5 pointer-events-none" />
                   <input
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full h-11 pl-9 pr-2 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal focus:ring-1 focus:ring-brand-teal outline-hidden"
+                    className="w-full h-11 pl-9 pr-2 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] focus:ring-1 focus:ring-[#00A896] outline-hidden"
                   />
                 </div>
               </div>
 
               {/* Field 4: Available Time */}
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Available Time
                 </label>
                 <div className="relative">
-                  <Clock className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 pointer-events-none" />
+                  <Clock className="w-4 h-4 text-[#64748B] absolute left-3 top-3.5 pointer-events-none" />
                   <select
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="w-full h-11 pl-9 pr-7 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal outline-hidden bg-white appearance-none cursor-pointer"
+                    className="w-full h-11 pl-9 pr-7 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] outline-hidden bg-white appearance-none cursor-pointer"
                   >
                     <option value="">Any time</option>
                     <option value="morning">Morning (9 AM - 12 PM)</option>
                     <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
                     <option value="evening">Evening (4 PM - 9 PM)</option>
                   </select>
-                  <ChevronDown className="w-4 h-4 text-gray-400 absolute right-2.5 top-3.5 pointer-events-none" />
+                  <ChevronDown className="w-4 h-4 text-gray-500 absolute right-2.5 top-3.5 pointer-events-none" />
                 </div>
               </div>
             </>
@@ -245,29 +261,32 @@ export const SmartSearch: React.FC = () => {
             <>
               {/* Field 1: Test Name */}
               <div className="md:col-span-4">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Test Name or Package
                 </label>
                 <div className="relative">
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5 pointer-events-none" />
                   <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="E.g. CBC, Lipid Profile, Thyroid, Full Body..."
-                    className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal outline-hidden placeholder:text-gray-400"
+                    className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] outline-hidden placeholder:text-gray-400"
                   />
                 </div>
               </div>
 
               {/* Field 2: Diagnostic Center */}
               <div className="md:col-span-3">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Diagnostic Center
                 </label>
                 <div className="relative">
+                  <FlaskConical className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5 pointer-events-none" />
                   <select
-                    className="w-full h-11 px-3.5 pr-8 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal outline-hidden bg-white appearance-none cursor-pointer"
+                    value={center}
+                    onChange={(e) => setCenter(e.target.value)}
+                    className="w-full h-11 pl-10 pr-8 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] outline-hidden bg-white appearance-none cursor-pointer"
                   >
                     <option value="">All Certified Centers</option>
                     <option value="suraksha">Suraksha Diagnostics</option>
@@ -275,27 +294,27 @@ export const SmartSearch: React.FC = () => {
                     <option value="lal">Dr. Lal PathLabs</option>
                     <option value="pulse">Pulse Diagnostics</option>
                   </select>
-                  <ChevronDown className="w-4 h-4 text-gray-400 absolute right-3 top-3.5 pointer-events-none" />
+                  <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3 top-3.5 pointer-events-none" />
                 </div>
               </div>
 
               {/* Field 3: Location */}
               <div className="md:col-span-3">
-                <label className="block text-xs font-semibold text-brand-mutedText mb-1.5">
+                <label className="block text-xs font-bold text-[#102A4C] mb-1.5">
                   Location
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-gray-400 absolute left-3 top-3.5 pointer-events-none" />
+                  <MapPin className="w-4 h-4 text-[#64748B] absolute left-3 top-3.5 pointer-events-none" />
                   <select
                     value={selectedCity}
                     onChange={(e) => setSelectedCity(e.target.value)}
-                    className="w-full h-11 pl-9 pr-7 rounded-xl border border-gray-200 text-sm text-brand-darkText focus:border-brand-teal outline-hidden bg-white appearance-none cursor-pointer"
+                    className="w-full h-11 pl-9 pr-7 rounded-xl border border-gray-200 text-sm text-[#152C49] focus:border-[#00A896] outline-hidden bg-white appearance-none cursor-pointer"
                   >
                     {availableCities.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-gray-400 absolute right-2.5 top-3.5 pointer-events-none" />
+                  <ChevronDown className="w-4 h-4 text-gray-500 absolute right-2.5 top-3.5 pointer-events-none" />
                 </div>
               </div>
             </>
@@ -305,7 +324,7 @@ export const SmartSearch: React.FC = () => {
           <div className="md:col-span-2">
             <button
               type="submit"
-              className="w-full h-11 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-medium text-sm flex items-center justify-center gap-2 transition-all shadow-sm active:scale-98"
+              className="w-full h-11 rounded-xl bg-gradient-to-r from-[#00A896] to-[#0D9488] hover:from-[#008f80] hover:to-[#0b7d72] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-sm active:scale-98"
             >
               <Search className="w-4 h-4" />
               <span>Search</span>
